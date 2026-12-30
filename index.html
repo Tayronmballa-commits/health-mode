@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEALTH MODE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090810;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{text-align:center;padding:25px 0}
+.logo{color:#a855f7;font-size:14px;letter-spacing:5px}
+h1{font-size:35px;margin:12px 0}
+h1 span{color:#a855f7}
+.subtitle{color:#aaa}
+.card{
+ background:#171321;border:1px solid #342044;
+ border-radius:18px;padding:20px;margin:16px 0;
+}
+h2{font-size:19px;color:#c084fc}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#21192e;border-radius:14px;padding:17px}
+.stat strong{font-size:25px;color:#c084fc;display:block}
+.stat small{color:#aaa}
+button{
+ background:#8b35d5;color:white;border:0;
+ border-radius:12px;padding:12px 17px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.7}
+.progress{height:9px;background:#30263c;border-radius:10px;margin:15px 0}
+.bar{height:100%;width:0;background:#b45aff;border-radius:10px}
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #332a3c}
+.task input{width:20px;height:20px;accent-color:#a855f7}
+.task label{flex:1}
+input[type=number],select,textarea{
+ width:100%;padding:12px;background:#21192e;
+ border:1px solid #49345b;color:white;border-radius:10px;
+ margin:8px 0;font-size:16px;
+}
+textarea{min-height:75px}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">YOUR PERSONAL WELLNESS SYSTEM</div>
+<h1>HEALTH <span>MODE</span></h1>
+<p class="subtitle">Ton espace bien-être quotidien.</p>
+</header>
+
+<div class="card">
+<h2>⚡ Tableau de bord</h2>
+<div class="stats">
+<div class="stat"><strong id="done">0/4</strong><small>Habitudes réalisées</small></div>
+<div class="stat"><strong id="percent">0%</strong><small>Progression du jour</small></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="message">Commence ta journée tranquillement !</p>
+</div>
+
+<div class="card">
+<h2>🎯 Mes habitudes</h2>
+<div class="task"><input type="checkbox" class="habit"><label>💧 Boire régulièrement de l'eau</label></div>
+<div class="task"><input type="checkbox" class="habit"><label>😴 Prendre le temps de bien se reposer</label></div>
+<div class="task"><input type="checkbox" class="habit"><label>🚶 Faire un peu de mouvement</label></div>
+<div class="task"><input type="checkbox" class="habit"><label>🧘 Prendre un moment pour soi</label></div>
+</div>
+
+<div class="card">
+<h2>💜 Mon suivi quotidien</h2>
+<label>Comment s'est passée ta journée ?</label>
+<select id="mood">
+<option>Choisir...</option>
+<option>😊 Très bien</option>
+<option>🙂 Bien</option>
+<option>😐 Moyennement</option>
+<option>😕 Difficile</option>
+</select>
+<label>Heures de sommeil (facultatif)</label>
+<input type="number" id="sleep" min="0" max="24" placeholder="Ex : 8">
+<label>Mon petit bilan</label>
+<textarea id="notes" placeholder="Comment je me sens aujourd'hui ?"></textarea>
+<button onclick="save()">Enregistrer ma journée</button>
+<p id="saved"></p>
+</div>
+
+<div class="card">
+<h2>🌟 Mon objectif</h2>
+<p>Avance à ton rythme. Chaque petite habitude compte !</p>
+<button onclick="resetDay()">Nouvelle journée</button>
+</div>
+
+<footer>HEALTH-MODE © 2026 · PRENDS SOIN DE TOI 💜</footer>
+
+<script>
+const habits=[...document.querySelectorAll(".habit")];
+
+function update(){
+ const n=habits.filter(x=>x.checked).length;
+ document.getElementById("done").textContent=n+"/4";
+ document.getElementById("percent").textContent=(n*25)+"%";
+ document.getElementById("bar").style.width=(n*25)+"%";
+ document.getElementById("message").textContent=
+ n===4?"Bravo ! Tu as réalisé tes quatre habitudes 💜":
+ "Continue tranquillement, à ton rythme !";
+ localStorage.setItem("habits",JSON.stringify(habits.map(x=>x.checked)));
+}
+habits.forEach(x=>x.addEventListener("change",update));
+
+function save(){
+ const data={
+ mood:document.getElementById("mood").value,
+ sleep:document.getElementById("sleep").value,
+ notes:document.getElementById("notes").value
+ };
+ localStorage.setItem("healthmode",JSON.stringify(data));
+ document.getElementById("saved").textContent="Journée enregistrée ! 💜";
+}
+function resetDay(){
+ habits.forEach(x=>x.checked=false);
+ localStorage.removeItem("habits");
+ update();
+}
+const old=JSON.parse(localStorage.getItem("habits")||"null");
+if(old) habits.forEach((x,i)=>x.checked=!!old[i]);
+const data=JSON.parse(localStorage.getItem("healthmode")||"null");
+if(data){
+ document.getElementById("mood").value=data.mood;
+ document.getElementById("sleep").value=data.sleep;
+ document.getElementById("notes").value=data.notes;
+}
+update();
+</script>
+</body>
+</html>
