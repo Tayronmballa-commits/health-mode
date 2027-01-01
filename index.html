@@ -1,140 +1,147 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEALTH MODE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090810">
+<title>HEALTH MODE 2.0</title>
 <style>
+:root{--bg:#090810;--panel:#171321;--panel2:#21192e;--purple:#a855f7;--pink:#c084fc;--muted:#aaa4b5;--line:#342842;--white:#f7f3ff}
 *{box-sizing:border-box}
-body{
- margin:0;background:#090810;color:white;
- font-family:Arial,sans-serif;padding:22px;
-}
-header{text-align:center;padding:25px 0}
-.logo{color:#a855f7;font-size:14px;letter-spacing:5px}
-h1{font-size:35px;margin:12px 0}
-h1 span{color:#a855f7}
-.subtitle{color:#aaa}
-.card{
- background:#171321;border:1px solid #342044;
- border-radius:18px;padding:20px;margin:16px 0;
-}
-h2{font-size:19px;color:#c084fc}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#21192e;border-radius:14px;padding:17px}
-.stat strong{font-size:25px;color:#c084fc;display:block}
-.stat small{color:#aaa}
-button{
- background:#8b35d5;color:white;border:0;
- border-radius:12px;padding:12px 17px;
- font-size:15px;font-weight:bold;cursor:pointer;
-}
-button:active{opacity:.7}
-.progress{height:9px;background:#30263c;border-radius:10px;margin:15px 0}
-.bar{height:100%;width:0;background:#b45aff;border-radius:10px}
-.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #332a3c}
-.task input{width:20px;height:20px;accent-color:#a855f7}
-.task label{flex:1}
-input[type=number],select,textarea{
- width:100%;padding:12px;background:#21192e;
- border:1px solid #49345b;color:white;border-radius:10px;
- margin:8px 0;font-size:16px;
-}
-textarea{min-height:75px}
-footer{text-align:center;color:#777;font-size:12px;padding:25px}
+body{margin:0;background:radial-gradient(circle at top,#211334 0,#090810 42%);color:var(--white);font-family:Arial,sans-serif;padding:18px 16px 40px}
+header{text-align:center;padding:22px 0 18px}
+.logo{color:var(--pink);font-size:13px;font-weight:800;letter-spacing:3px}
+h1{font-size:34px;margin:9px 0 6px}h1 span{color:var(--pink)}
+.subtitle{color:var(--muted);font-size:14px}
+.card{background:linear-gradient(145deg,#1b1527,#13101b);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0005}
+h2{font-size:18px;color:var(--pink);margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel2);border:1px solid #392b4a;border-radius:15px;padding:14px}
+.stat strong{display:block;color:var(--pink);font-size:25px;margin-bottom:4px}
+.stat small{color:var(--muted)}
+.progress{height:10px;background:#30263c;border-radius:99px;overflow:hidden;margin:12px 0 5px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#d8b4fe);border-radius:99px;transition:width .25s}
+.task{display:flex;align-items:center;gap:12px;background:#21192e;border:1px solid #392b4a;border-radius:14px;padding:13px;margin:9px 0}
+.task input{width:21px;height:21px;accent-color:#a855f7}
+.task label{flex:1;font-size:14px;line-height:1.35}
+.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+button{border:0;border-radius:12px;background:#8b35d5;color:white;font-size:14px;font-weight:700;padding:12px 15px}
+button.secondary{background:#30243e;border:1px solid #49365e}
+button:active{transform:scale(.98)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.field{display:block;width:100%;background:#100d17;border:1px solid #49365e;border-radius:12px;padding:12px;color:white;font:inherit;margin:7px 0 13px}
+textarea.field{min-height:84px;resize:vertical}
+.moods{display:flex;gap:8px;flex-wrap:wrap}
+.mood{font-size:23px;background:#21192e;border:1px solid #49365e;padding:9px 12px}
+.mood.selected{outline:2px solid var(--pink);background:#39224d}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:115px;margin-top:12px}
+.day{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:end;color:var(--muted);font-size:10px}
+.bar{width:100%;max-width:28px;min-height:4px;background:linear-gradient(#c084fc,#7c3aed);border-radius:7px 7px 2px 2px}
+.note{color:var(--muted);font-size:12px;line-height:1.5}
+footer{text-align:center;color:#81788d;font-size:11px;padding:10px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">YOUR PERSONAL WELLNESS SYSTEM</div>
-<h1>HEALTH <span>MODE</span></h1>
-<p class="subtitle">Ton espace bien-être quotidien.</p>
+ <div class="logo">YOUR DAILY WELLNESS</div>
+ <h1>HEALTH <span>MODE</span></h1>
+ <div class="subtitle">De petites habitudes, à ton rythme.</div>
 </header>
 
-<div class="card">
-<h2>⚡ Tableau de bord</h2>
-<div class="stats">
-<div class="stat"><strong id="done">0/4</strong><small>Habitudes réalisées</small></div>
-<div class="stat"><strong id="percent">0%</strong><small>Progression du jour</small></div>
-</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p id="message">Commence ta journée tranquillement !</p>
-</div>
+<section class="card">
+ <h2>⚡ Ton tableau de bord</h2>
+ <div class="stats">
+  <div class="stat"><strong id="done">0/4</strong><small>Habitudes du jour</small></div>
+  <div class="stat"><strong id="xp">0 XP</strong><small>Expérience gagnée</small></div>
+  <div class="stat"><strong id="level">Niveau 1</strong><small>Ton niveau</small></div>
+  <div class="stat"><strong id="percent">0%</strong><small>Progression du jour</small></div>
+ </div>
+ <div class="progress"><span id="progress"></span></div>
+ <div class="note" id="encouragement">Chaque petite étape compte.</div>
+</section>
 
-<div class="card">
-<h2>🎯 Mes habitudes</h2>
-<div class="task"><input type="checkbox" class="habit"><label>💧 Boire régulièrement de l'eau</label></div>
-<div class="task"><input type="checkbox" class="habit"><label>😴 Prendre le temps de bien se reposer</label></div>
-<div class="task"><input type="checkbox" class="habit"><label>🚶 Faire un peu de mouvement</label></div>
-<div class="task"><input type="checkbox" class="habit"><label>🧘 Prendre un moment pour soi</label></div>
-</div>
+<section class="card">
+ <h2>🎯 Tes habitudes</h2>
+ <div id="tasks"></div>
+ <div class="actions"><button class="secondary" id="resetDay">Réinitialiser aujourd'hui</button></div>
+ <p class="note">Les points récompensent simplement la régularité. Tu peux faire une pause quand tu en as besoin.</p>
+</section>
 
-<div class="card">
-<h2>💜 Mon suivi quotidien</h2>
-<label>Comment s'est passée ta journée ?</label>
-<select id="mood">
-<option>Choisir...</option>
-<option>😊 Très bien</option>
-<option>🙂 Bien</option>
-<option>😐 Moyennement</option>
-<option>😕 Difficile</option>
-</select>
-<label>Heures de sommeil (facultatif)</label>
-<input type="number" id="sleep" min="0" max="24" placeholder="Ex : 8">
-<label>Mon petit bilan</label>
-<textarea id="notes" placeholder="Comment je me sens aujourd'hui ?"></textarea>
-<button onclick="save()">Enregistrer ma journée</button>
-<p id="saved"></p>
-</div>
+<section class="card">
+ <h2>📊 Cette semaine</h2>
+ <div class="note">Nombre d'habitudes cochées chaque jour (sur 4).</div>
+ <div class="week" id="week"></div>
+</section>
 
-<div class="card">
-<h2>🌟 Mon objectif</h2>
-<p>Avance à ton rythme. Chaque petite habitude compte !</p>
-<button onclick="resetDay()">Nouvelle journée</button>
-</div>
+<section class="card">
+ <h2>🌙 Petit check-in</h2>
+ <label for="mood" class="note">Comment te sens-tu aujourd'hui ?</label>
+ <div class="moods" id="moods">
+  <button class="mood" data-mood="😊" aria-label="Bien">😊</button>
+  <button class="mood" data-mood="😐" aria-label="Comme ci comme ça">😐</button>
+  <button class="mood" data-mood="😴" aria-label="Fatigué">😴</button>
+  <button class="mood" data-mood="🤩" aria-label="En forme">🤩</button>
+ </div>
+ <label for="sleep" class="note">Sommeil (facultatif, en heures)</label>
+ <input class="field" id="sleep" type="number" min="0" max="24" step="0.5" placeholder="Ex. 8">
+ <label for="notes" class="note">Une note pour ta journée (facultatif)</label>
+ <textarea class="field" id="notes" placeholder="Un petit mot sur ta journée..."></textarea>
+ <button id="save">Enregistrer</button>
+ <span id="saved" class="note" aria-live="polite"></span>
+</section>
 
-<footer>HEALTH-MODE © 2026 · PRENDS SOIN DE TOI 💜</footer>
+<section class="card">
+ <h2>⏰ Rappel doux</h2>
+ <label class="note" for="reminderTime">Choisis une heure pour penser à faire une pause.</label>
+ <input class="field" id="reminderTime" type="time" value="18:00">
+ <label class="task"><input type="checkbox" id="reminderOn"><span>Activer le rappel quand l'application est ouverte</span></label>
+ <p class="note">Sur iPhone, un rappel depuis une page web n'est pas garanti lorsque l'application est fermée. Tu peux aussi utiliser l'app Rappels de ton téléphone.</p>
+</section>
 
+<footer>HEALTH MODE 2.0 · Bien-être sans pression</footer>
 <script>
-const habits=[...document.querySelectorAll(".habit")];
-
-function update(){
- const n=habits.filter(x=>x.checked).length;
- document.getElementById("done").textContent=n+"/4";
- document.getElementById("percent").textContent=(n*25)+"%";
- document.getElementById("bar").style.width=(n*25)+"%";
- document.getElementById("message").textContent=
- n===4?"Bravo ! Tu as réalisé tes quatre habitudes 💜":
- "Continue tranquillement, à ton rythme !";
- localStorage.setItem("habits",JSON.stringify(habits.map(x=>x.checked)));
+const KEY='healthmode_v2';
+const labels=[
+ ['💧','Boire régulièrement','Pense à boire au fil de la journée.'],
+ ['🛌','Prendre un temps de repos','Accorde-toi des moments de récupération.'],
+ ['🚶','Bouger doucement si tu en as envie','Une activité tranquille, selon ton énergie.'],
+ ['✨','Prendre un moment pour soi','Respirer, lire, écouter de la musique ou se détendre.']
+];
+const today=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+if(!data.days)data.days={};
+if(!data.totalXP)data.totalXP=0;
+if(!data.profile)data.profile={};
+function dayData(date=today()){if(!data.days[date])data.days[date]={tasks:[false,false,false,false],mood:'',sleep:'',notes:''};return data.days[date]}
+function saveData(){localStorage.setItem(KEY,JSON.stringify(data))}
+function render(){
+ const d=dayData();const count=d.tasks.filter(Boolean).length;
+ document.getElementById('done').textContent=count+'/4';
+ document.getElementById('xp').textContent=data.totalXP+' XP';
+ document.getElementById('level').textContent='Niveau '+(Math.floor(data.totalXP/100)+1);
+ document.getElementById('percent').textContent=Math.round(count/4*100)+'%';
+ document.getElementById('progress').style.width=(count/4*100)+'%';
+ document.getElementById('encouragement').textContent=count===4?'Bravo, tu as coché tes quatre habitudes !':count===0?'Chaque petite étape compte.': 'Bien joué : tu avances à ton rythme.';
+ document.getElementById('tasks').innerHTML=labels.map((t,i)=>`<div class="task"><input type="checkbox" id="t${i}" ${d.tasks[i]?'checked':''}><label for="t${i}">${t[0]} ${t[1]}<small>${t[2]}</small></label><small>+10 XP</small></div>`).join('');
+ labels.forEach((_,i)=>document.getElementById('t'+i).addEventListener('change',e=>{const before=d.tasks[i];d.tasks[i]=e.target.checked;if(!before&&d.tasks[i])data.totalXP+=10;if(before&&!d.tasks[i])data.totalXP=Math.max(0,data.totalXP-10);saveData();render()}));
+ document.getElementById('sleep').value=d.sleep||'';
+ document.getElementById('notes').value=d.notes||'';
+ document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('selected',b.dataset.mood===d.mood));
+ renderWeek();
 }
-habits.forEach(x=>x.addEventListener("change",update));
-
-function save(){
- const data={
- mood:document.getElementById("mood").value,
- sleep:document.getElementById("sleep").value,
- notes:document.getElementById("notes").value
- };
- localStorage.setItem("healthmode",JSON.stringify(data));
- document.getElementById("saved").textContent="Journée enregistrée ! 💜";
+function renderWeek(){
+ const names=['D','L','M','M','J','V','S'];const now=new Date();const out=[];
+ for(let n=6;n>=0;n--){const dt=new Date(now);dt.setDate(now.getDate()-n);const k=dt.toISOString().slice(0,10);const c=(data.days[k]?.tasks||[]).filter(Boolean).length;out.push(`<div class="day"><div class="bar" style="height:${Math.max(4,c/4*78)}px"></div><span>${names[dt.getDay()]}</span></div>`)}
+ document.getElementById('week').innerHTML=out.join('');
 }
-function resetDay(){
- habits.forEach(x=>x.checked=false);
- localStorage.removeItem("habits");
- update();
-}
-const old=JSON.parse(localStorage.getItem("habits")||"null");
-if(old) habits.forEach((x,i)=>x.checked=!!old[i]);
-const data=JSON.parse(localStorage.getItem("healthmode")||"null");
-if(data){
- document.getElementById("mood").value=data.mood;
- document.getElementById("sleep").value=data.sleep;
- document.getElementById("notes").value=data.notes;
-}
-update();
+document.getElementById('resetDay').onclick=()=>{if(confirm("Réinitialiser les habitudes d'aujourd'hui ?")){dayData().tasks=[false,false,false,false];saveData();render()}};
+document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{dayData().mood=b.dataset.mood;saveData();render()});
+document.getElementById('save').onclick=()=>{const d=dayData();d.sleep=document.getElementById('sleep').value;d.notes=document.getElementById('notes').value;saveData();document.getElementById('saved').textContent=' Enregistré ✓';setTimeout(()=>document.getElementById('saved').textContent='',1800)};
+let reminderTimer=null;
+function setupReminder(){if(reminderTimer)clearInterval(reminderTimer);if(document.getElementById('reminderOn').checked){reminderTimer=setInterval(()=>{const target=document.getElementById('reminderTime').value;const now=new Date();const stamp=today()+target;if(target&&now.toTimeString().slice(0,5)===target&&localStorage.getItem('lastReminder')!==stamp){localStorage.setItem('lastReminder',stamp);alert("Petit rappel HEALTH MODE : prends un moment pour toi si tu en as envie.");}},15000)}}
+document.getElementById('reminderOn').onchange=setupReminder;
+document.getElementById('reminderTime').onchange=setupReminder;
+render();
 </script>
 </body>
 </html>
